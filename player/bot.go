@@ -4,6 +4,8 @@ package player
 // den der Computer spielt. Er wählt seine Züge zufällig.
 
 import (
+	"math/rand"
+
 	"rock-paper-scissors/values"
 )
 
@@ -27,23 +29,27 @@ func NewBot(name string) *Bot {
 }
 
 // GetName liefert den Namen des Spielers.
-//
-// TODO
 func (p Bot) GetName() string {
-	return ""
+	// Hinweis:
+	// Mit `p.Name` greifen Sie auf das Feld `Name` des Spielers zu.
+
+	return p.Name
 }
 
 // GetScore liefert den Punktestand des Spielers.
-//
-// TODO
 func (p Bot) GetScore() int {
-	return 0
+	// Hinweis:
+	// Mit `p.Score` greifen Sie auf den Punktestand des Spielers zu.
+
+	return p.Score
 }
 
 // IncrementScore erhöht den Punktestand des Spielers um eins.
-//
-// TODO
 func (p *Bot) IncrementScore() {
+	// Hinweis:
+	// Sie können `p.Score` wie eine gewöhnliche Variable verändern.
+
+	p.Score++
 }
 
 // Wert oder Zeiger als Empfänger:
@@ -56,8 +62,10 @@ func (p *Bot) IncrementScore() {
 //   `bot.IncrementScore()`: Go bildet den Zeiger oder folgt ihm bei Bedarf selbst.
 
 // GetMove liefert einen zufälligen Zug.
-//
-// TODO
 func (p Bot) GetMove() values.Value {
-	return values.Rock
+	// Hinweis:
+	// `rand.Intn(3)` liefert eine Zufallszahl von `0` bis `2`.
+	// Mit `values.Value(...)` wandeln Sie die Zahl in einen Zug um.
+
+	return values.Value(rand.Intn(3))
 }

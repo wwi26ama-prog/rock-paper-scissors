@@ -48,20 +48,43 @@ func NewBotGame(name1, name2 string) *Game {
 // erhöht seinen Punktestand und gibt den Punktestand mit `PrintScores` aus.
 // Bei einem Unentschieden gibt sie "Unentschieden, noch einmal." aus
 // und spielt die Runde noch einmal.
-//
-// TODO
 func (g *Game) Play() {
 	move1 := g.Player1.GetMove()
 	move2 := g.Player2.GetMove()
 
 	fmt.Printf("%s hat %v gewählt.\n", g.Player1.GetName(), move1)
 	fmt.Printf("%s hat %v gewählt.\n", g.Player2.GetName(), move2)
+
+	// Hinweis:
+	// Prüfen Sie mit der Methode `Beats`, welcher Zug gewinnt, z. B. mit
+	// `move1.Beats(move2)`. Schlägt keiner der Züge den anderen,
+	// ist es ein Unentschieden.
+	// - Für die Wiederholung kann die Methode sich selbst aufrufen: `g.Play()`.
+
+	if move1.Beats(move2) {
+		fmt.Printf("%s gewinnt.\n", g.Player1.GetName())
+		g.Player1.IncrementScore()
+		g.PrintScores()
+	} else if move2.Beats(move1) {
+		fmt.Printf("%s gewinnt.\n", g.Player2.GetName())
+		g.Player2.IncrementScore()
+		g.PrintScores()
+	} else {
+		fmt.Println("Unentschieden, noch einmal.")
+		g.Play()
+	}
 }
 
 // PrintScores gibt den Punktestand beider Spieler aus: die Zeile "Punktestand:",
 // für jeden Spieler eine um zwei Leerzeichen eingerückte Zeile mit Name und
 // Punkten, z. B. "  Anna: 2", und eine Leerzeile.
-//
-// TODO
 func (g Game) PrintScores() {
+	// Hinweis:
+	// Verwenden Sie `fmt.Println` und `fmt.Printf`. Name und Punktestand
+	// liefern die Methoden `GetName` und `GetScore` der Spieler.
+
+	fmt.Println("Punktestand:")
+	fmt.Printf("  %s: %d\n", g.Player1.GetName(), g.Player1.GetScore())
+	fmt.Printf("  %s: %d\n", g.Player2.GetName(), g.Player2.GetScore())
+	fmt.Println()
 }

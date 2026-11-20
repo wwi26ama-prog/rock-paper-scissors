@@ -29,10 +29,21 @@ const (
 
 // String liefert den Namen des Zugs: "Stein", "Papier" oder "Schere".
 // Für andere Zahlen liefert die Methode "Unbekannt".
-//
-// TODO
 func (v Value) String() string {
-	return ""
+	// Hinweis:
+	// Verwenden Sie eine `switch`-Anweisung mit einem `case` für jede Konstante.
+	// Alle anderen Zahlen landen im Fall `default`.
+
+	switch v {
+	case Rock:
+		return "Stein"
+	case Paper:
+		return "Papier"
+	case Scissors:
+		return "Schere"
+	default:
+		return "Unbekannt"
+	}
 }
 
 // Die Methode `String`:
@@ -45,8 +56,19 @@ func (v Value) String() string {
 // Beats liefert `true`, falls der Zug `v` den Zug `w` schlägt:
 // Stein schlägt Schere, Schere schlägt Papier und Papier schlägt Stein.
 // Bei gleichen Zügen schlägt keiner den anderen.
-//
-// TODO
 func (v Value) Beats(w Value) bool {
-	return false
+	// Hinweis:
+	// Unterscheiden Sie mit `if`/`else if` oder `switch` die drei Züge für `v`
+	// und vergleichen Sie `w` jeweils mit dem Zug, den `v` schlägt.
+	// Alternativ lässt sich das Ergebnis berechnen: Wandeln Sie die Züge mit
+	// `int(v)` und `int(w)` in Zahlen um und betrachten Sie die Reihenfolge
+	// der Konstanten.
+
+	return int(v) == (int(w)+1)%3
+	// Anmerkung:
+	// Rechnen statt unterscheiden:
+	// In der Reihenfolge der Konstanten schlägt jeder Zug den vorherigen:
+	// Papier (`1`) schlägt Stein (`0`) und Schere (`2`) schlägt Papier (`1`).
+	// Mit `% 3` folgt auf Schere (`2`) wieder Stein (`0`), und Stein schlägt Schere.
+	// Das gilt nur für die drei Züge, nicht für andere Zahlen wie `Value(3)`.
 }
