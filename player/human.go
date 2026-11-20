@@ -23,6 +23,9 @@ func NewHuman(name string) *Human {
 //
 // TODO
 func (p Human) GetName() string {
+	// Hinweis:
+	// Mit `p.Name` greifen Sie auf das Feld `Name` des Spielers zu.
+
 	return ""
 }
 
@@ -30,6 +33,9 @@ func (p Human) GetName() string {
 //
 // TODO
 func (p Human) GetScore() int {
+	// Hinweis:
+	// Mit `p.Score` greifen Sie auf den Punktestand des Spielers zu.
+
 	return 0
 }
 
@@ -37,6 +43,8 @@ func (p Human) GetScore() int {
 //
 // TODO
 func (p *Human) IncrementScore() {
+	// Hinweis:
+	// Sie können `p.Score` wie eine gewöhnliche Variable verändern.
 }
 
 // GetMove fragt den Spieler nach seinem Zug und liefert ihn:
@@ -46,5 +54,15 @@ func (p *Human) IncrementScore() {
 //
 // TODO
 func (p Human) GetMove() values.Value {
+	// Hinweis:
+	// Geben Sie die Frage und die Züge mit `fmt.Printf` und `fmt.Println` aus,
+	// z. B. `1: Stein`, und lesen Sie die Zahl mit `fmt.Scan` ein.
+	// - Die Eingaben `1` bis `3` gehören zu den Konstanten `values.Rock`,
+	//   `values.Paper` und `values.Scissors`, also zu den Zahlen `0` bis `2`.
+	//   Mit `values.Value(...)` wandeln Sie eine Zahl in einen Zug um.
+	// - Wiederholen Sie die Frage in einer Schleife, bis die Eingabe passt.
+	// - `fmt.Scan` liefert als zweites Ergebnis einen Fehler. Am Ende der
+	//   Eingabe ist das `io.EOF`. Dann beendet `os.Exit(0)` das Programm.
+
 	return values.Rock
 }

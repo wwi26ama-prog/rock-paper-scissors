@@ -56,6 +56,12 @@ func (g *Game) Play() {
 
 	fmt.Printf("%s hat %v gewählt.\n", g.Player1.GetName(), move1)
 	fmt.Printf("%s hat %v gewählt.\n", g.Player2.GetName(), move2)
+
+	// Hinweis:
+	// Prüfen Sie mit der Methode `Beats`, welcher Zug gewinnt, z. B. mit
+	// `move1.Beats(move2)`. Schlägt keiner der Züge den anderen,
+	// ist es ein Unentschieden.
+	// - Für die Wiederholung kann die Methode sich selbst aufrufen: `g.Play()`.
 }
 
 // PrintScores gibt den Punktestand beider Spieler aus: die Zeile "Punktestand:",
@@ -64,4 +70,7 @@ func (g *Game) Play() {
 //
 // TODO
 func (g Game) PrintScores() {
+	// Hinweis:
+	// Verwenden Sie `fmt.Println` und `fmt.Printf`. Name und Punktestand
+	// liefern die Methoden `GetName` und `GetScore` der Spieler.
 }

@@ -32,6 +32,10 @@ const (
 //
 // TODO
 func (v Value) String() string {
+	// Hinweis:
+	// Verwenden Sie eine `switch`-Anweisung mit einem `case` für jede Konstante.
+	// Alle anderen Zahlen landen im Fall `default`.
+
 	return ""
 }
 
@@ -48,5 +52,12 @@ func (v Value) String() string {
 //
 // TODO
 func (v Value) Beats(w Value) bool {
+	// Hinweis:
+	// Unterscheiden Sie mit `if`/`else if` oder `switch` die drei Züge für `v`
+	// und vergleichen Sie `w` jeweils mit dem Zug, den `v` schlägt.
+	// Alternativ lässt sich das Ergebnis berechnen: Wandeln Sie die Züge mit
+	// `int(v)` und `int(w)` in Zahlen um und betrachten Sie die Reihenfolge
+	// der Konstanten.
+
 	return false
 }

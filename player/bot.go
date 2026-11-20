@@ -30,6 +30,9 @@ func NewBot(name string) *Bot {
 //
 // TODO
 func (p Bot) GetName() string {
+	// Hinweis:
+	// Mit `p.Name` greifen Sie auf das Feld `Name` des Spielers zu.
+
 	return ""
 }
 
@@ -37,6 +40,9 @@ func (p Bot) GetName() string {
 //
 // TODO
 func (p Bot) GetScore() int {
+	// Hinweis:
+	// Mit `p.Score` greifen Sie auf den Punktestand des Spielers zu.
+
 	return 0
 }
 
@@ -44,6 +50,8 @@ func (p Bot) GetScore() int {
 //
 // TODO
 func (p *Bot) IncrementScore() {
+	// Hinweis:
+	// Sie können `p.Score` wie eine gewöhnliche Variable verändern.
 }
 
 // Wert oder Zeiger als Empfänger:
@@ -59,5 +67,9 @@ func (p *Bot) IncrementScore() {
 //
 // TODO
 func (p Bot) GetMove() values.Value {
+	// Hinweis:
+	// `rand.Intn(3)` liefert eine Zufallszahl von `0` bis `2`.
+	// Mit `values.Value(...)` wandeln Sie die Zahl in einen Zug um.
+
 	return values.Rock
 }
